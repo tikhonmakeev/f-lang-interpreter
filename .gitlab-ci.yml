@@ -1,0 +1,10 @@
+image: rust:latest
+
+verify:
+  script:
+    - rustup component add rustfmt clippy
+    - cargo fmt --all -- --check
+    - cargo clippy --all-targets -- -D warnings
+    - cargo test
+    - cargo bench --no-run
+    - cargo doc --no-deps
