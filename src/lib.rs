@@ -1,6 +1,7 @@
 //! Разбор и выполнение программ на языке F.
 #![warn(missing_docs)]
 
+mod analyzer;
 mod ast;
 mod builtins;
 mod lexer;
