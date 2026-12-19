@@ -35,6 +35,7 @@ pub(crate) enum Expr {
     List(Rc<[Node]>),
     Quote(Box<Node>),
     CheckedNumber(Box<Node>),
+    Stored(crate::value::Callable),
 }
 
 impl Node {
@@ -80,6 +81,7 @@ impl Node {
             Expr::Integer(n) => format!("Integer {n}"),
             Expr::Real(n) => format!("Real {n}"),
             Expr::Boolean(b) => format!("Boolean {b}"),
+            Expr::Stored(_) => "<function>".into(),
             Expr::Null => "Null".into(),
             Expr::List(_) => "List".into(),
             Expr::Quote(_) => "Quote".into(),
