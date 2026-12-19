@@ -50,7 +50,7 @@ impl Value {
         Ok(value)
     }
 
-    // cons может положить в список даже уже созданную функцию.
+    // через cons в список можно положить даже функцию
     pub fn data(&self, pos: Position) -> Node {
         let expr = match self {
             Self::Num(n) => n.expression(),

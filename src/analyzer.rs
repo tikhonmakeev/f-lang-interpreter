@@ -4,7 +4,7 @@ use crate::{Error, Position};
 use std::collections::HashSet;
 
 type Names = HashSet<String>;
-// Такое имя не может встретиться в исходнике. После eval возможно любое присваивание.
+// звёздочку вместо имени в F не напишешь, а после eval поменяться может любое имя
 const ANY: &str = "*";
 
 #[derive(PartialEq, Clone, Copy)]
@@ -16,7 +16,7 @@ enum Exit {
 
 #[derive(Default)]
 pub(crate) struct Analysis {
-    // У каждого узла исходного дерева своя позиция начала токена.
+    // по позиции легко найти тот же узел в дереве
     pub calls: HashSet<Position>,
     pub conditions: HashSet<Position>,
     future: Names,
@@ -25,7 +25,7 @@ pub(crate) struct Analysis {
 }
 
 impl Program {
-    /// Проверяет известные вызовы и возвращает все найденные ошибки.
+    /// проверяем знакомые вызовы и собираем все ошибки за один проход
     pub fn check(&self) -> Result<(), Error> {
         Analysis::new(self).map(|_| ())
     }
@@ -121,7 +121,7 @@ impl Analysis {
                     return Exit::Next;
                 }
                 let mut local = scope.clone();
-                // К моменту вызова функции внешние имена могут измениться.
+                // пока до функции дойдёт дело, снаружи могут переопределить имена
                 if name != "prog" {
                     local.extend(self.future.iter().cloned());
                 }
@@ -174,7 +174,7 @@ impl Analysis {
                 None => Exit::Next,
             };
         }
-        // Обе ветви возможны. Ошибку в одной из них пока выдавать рано.
+        // пока не знаем, какая ветка сработает, так что с ошибками подождём
         let mut then_scope = scope.clone();
         let yes = self.scan(&args[1], &mut then_scope, false);
         let no = self.sequence(&args[2..], scope, false);

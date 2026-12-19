@@ -64,8 +64,8 @@ fn check_arity(node: &Node, count: usize) -> Result<(), Error> {
 }
 
 impl Program {
-    /// Выполняет дерево как есть. Каждое готовое значение передаётся в output,
-    /// даже если следующее выражение завершится ошибкой.
+    /// выполняем дерево как есть и сразу отдаём каждый результат в `output`
+    /// так что если дальше будет ошибка, прошлые результаты уже у нас
     ///
     /// ```
     /// let mut lines = Vec::new();
@@ -254,7 +254,7 @@ impl Runtime {
 
     fn call(&mut self, node: &Node, env: EnvId, depth: usize) -> Eval {
         let items = node.children();
-        // Аргумент может поменять привязку имени вызываемой функции.
+        // сначала запоминаем функцию, вдруг в аргументах её переопределят
         let flow = self.eval(&items[0], env, depth)?;
         let Flow::Value(callee) = flow else {
             return Ok(flow);

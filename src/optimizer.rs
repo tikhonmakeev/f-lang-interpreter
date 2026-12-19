@@ -5,7 +5,7 @@ use crate::builtins::arithmetic;
 use crate::number::Number;
 
 impl Program {
-    /// Проверяет программу и возвращает упрощённое дерево либо ошибки анализа.
+    /// проверяем программу и упрощаем дерево, если ошибок нет
     pub fn optimize(&self) -> Result<Program, Error> {
         let analysis = Analysis::new(self)?;
         let nodes = self
@@ -38,7 +38,7 @@ fn simplify(node: &Node, analysis: &Analysis) -> Node {
     let mut children = Vec::new();
     for (index, item) in items.iter().enumerate() {
         let mut child = simplify(item, analysis);
-        // Иначе ((cond true quote plus) ...) может стать специальной формой.
+        // иначе можно случайно превратить вызов переменной quote в (quote ...)
         if index == 0 && node.head().is_empty() && !child.name().is_empty() {
             child = item.clone();
         }
@@ -64,7 +64,7 @@ fn integer_zero(node: &Node) -> bool {
 
 fn fold(call: &Node, a: &Node, b: &Node) -> Option<Node> {
     if numeric(a) && numeric(b) {
-        // Ошибку оставляем до запуска, чтобы не потерять вывод до неё.
+        // пусть ошибка вылезет при запуске, когда всё до неё уже вывели
         let x = Number::literal(a).ok()?;
         let y = Number::literal(b).ok()?;
         let result = x.calculate(call.head(), y, call.pos).ok()?;

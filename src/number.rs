@@ -59,7 +59,7 @@ impl Number {
                 "plus" => a.checked_add(b),
                 "minus" => a.checked_sub(b),
                 "times" => a.checked_mul(b),
-                // Остаток MIN % -1 тоже переполняется.
+                // тут даже MIN % -1 даёт переполнение
                 "divide" => match a.checked_rem(b) {
                     Some(0) => a.checked_div(b),
                     Some(_) => return Ok(Self::Real(self.real() / other.real())),

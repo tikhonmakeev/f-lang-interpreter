@@ -42,7 +42,7 @@ fn compare(op: &str, a: &Value, b: &Value, pos: Position) -> Result<bool, Error>
     })
 }
 
-// Через cons в цикле можно построить список глубже любого исходного выражения.
+// в цикле через cons можно собрать сколь угодно глубокий список
 fn check_depth(node: &Node, remaining: usize) -> Result<(), Error> {
     if remaining == 0 {
         return Err(node.pos.error("List nesting limit exceeded"));
@@ -53,7 +53,7 @@ fn check_depth(node: &Node, remaining: usize) -> Result<(), Error> {
     Ok(())
 }
 
-// Арность уже проверена в месте вызова. eval нужен доступ к окружению.
+// число аргументов уже проверили, а eval разбираем отдельно, ему нужно окружение
 pub(crate) fn apply(name: &str, args: &[Value], call: &Node) -> Result<Value, Error> {
     let first = call.children()[1].site;
     let a = &args[0];

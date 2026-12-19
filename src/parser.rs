@@ -4,7 +4,7 @@ use crate::lexer::{Kind, Token, lex};
 
 const MAX_NESTING: usize = 128;
 
-/// Строит дерево. Возвращает первую ошибку лексики или синтаксиса.
+/// строим дерево и останавливаемся на первой ошибке лексера или парсера
 ///
 /// ```
 /// assert_eq!(f28::parse("()")?.to_string(), "Program\n  List @1:1\n");
@@ -32,7 +32,7 @@ struct Parser<'a> {
 }
 
 impl Parser<'_> {
-    // lex всегда добавляет EOF, и парсер не шагает за него.
+    // в конце всегда есть EOF, дальше него не идём
     fn current(&self) -> &Token {
         &self.tokens[self.index]
     }

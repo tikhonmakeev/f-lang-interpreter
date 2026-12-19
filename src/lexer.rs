@@ -15,7 +15,7 @@ pub(crate) enum Kind {
     Eof,
 }
 
-/// Токен с позицией и исходным написанием. Display выдаёт строку режима lex.
+/// токен с позицией и текстом как в исходнике, печатается как в `lex`
 #[derive(Debug)]
 pub struct Token {
     pub(crate) kind: Kind,
@@ -37,9 +37,9 @@ fn letter(c: char) -> bool {
     )
 }
 
-/// Разбивает текст на токены до EOF. При неизвестном символе сообщает его позицию.
+/// разбираем текст на токены до EOF, на незнакомом символе показываем его позицию
 ///
-/// Именно символы определяют столбец, включая буквы за пределами BMP.
+/// даже такая буква, как 𐐀, занимает один столбец
 /// ```
 /// let tokens = f28::lex("𐐀2")?;
 /// assert_eq!(tokens[1].to_string(), "1:3 EOF ");
@@ -69,7 +69,7 @@ pub fn lex(source: &str) -> Result<Vec<Token>, Error> {
                 line_start = i;
                 continue;
             }
-            // Как Character.isWhitespace в Java, включая разделители и неразрывные пробелы.
+            // как и в Java, неразрывные пробелы тут не пропускаем
             '\u{1c}'..='\u{1f}' => continue,
             '\u{85}' | '\u{a0}' | '\u{2007}' | '\u{202f}' => {
                 return Err(Error::Lex(format!("Unexpected character '{c}' at {pos}")));

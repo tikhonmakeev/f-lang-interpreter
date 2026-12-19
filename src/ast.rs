@@ -13,14 +13,14 @@ impl Identifier {
     }
 }
 
-/// Непустая программа. Display печатает дерево с координатами.
+/// программа хотя бы с одним выражением, при выводе видны дерево и позиции
 #[derive(Debug)]
 pub struct Program(pub(crate) Vec<Node>);
 
 #[derive(Clone, Debug)]
 pub(crate) struct Node {
     pub pos: Position,
-    // После упрощения cond родителю нужна позиция всего аргумента.
+    // даже если от cond осталась одна ветка, ошибку показываем на месте всего аргумента
     pub site: Position,
     pub expr: Expr,
 }
