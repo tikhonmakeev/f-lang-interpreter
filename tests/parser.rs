@@ -2,6 +2,7 @@ use f28::parse;
 #[test]
 fn trees() {
     for (source, expected) in [
+        ("()", "Program\n  List @1:1\n"),
         (
             "(plus 1 (times 2 3))",
             "Program\n  List @1:1\n    Atom plus @1:2\n    Integer 1 @1:7\n    List @1:9\n      Atom times @1:10\n      Integer 2 @1:16\n      Integer 3 @1:18\n",
