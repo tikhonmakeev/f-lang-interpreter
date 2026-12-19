@@ -69,7 +69,7 @@ impl Program {
     ///
     /// ```
     /// let mut lines = Vec::new();
-    /// f28::parse("(plus 2 3)")?.run(|line| lines.push(line))?;
+    /// f28::parse("(plus 2 3)")?.optimize()?.run(|line| lines.push(line))?;
     /// assert_eq!(lines, ["5"]);
     /// # Ok::<(), f28::Error>(())
     /// ```

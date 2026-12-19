@@ -6,6 +6,7 @@ mod ast;
 mod builtins;
 mod lexer;
 mod number;
+mod optimizer;
 mod parser;
 mod runtime;
 mod value;
