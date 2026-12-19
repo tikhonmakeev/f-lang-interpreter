@@ -1,6 +1,9 @@
 //! Разбор и выполнение программ на языке F.
 #![warn(missing_docs)]
 
+mod lexer;
+
+pub use lexer::{Token, lex};
 use std::fmt;
 
 /// Ошибка с координатами в исходном тексте.
