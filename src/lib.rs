@@ -1,9 +1,13 @@
 //! Разбор и выполнение программ на языке F.
 #![warn(missing_docs)]
 
+mod ast;
 mod lexer;
+mod parser;
 
+pub use ast::Program;
 pub use lexer::{Token, lex};
+pub use parser::parse;
 use std::fmt;
 
 /// Ошибка с координатами в исходном тексте.
